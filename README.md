@@ -12,15 +12,6 @@ high-performance deep learning workloads on Intel GPUs.
 
 ## About the Stack
 The stack consists of the following images:
-### **PyTorch\* on Intel<sup>®</sup> Hardware**
-#### `dockerfiles/pytorch/`
-
-The PyTorch\* container images are optimized for Intel<sup>®</sup> CPUs and GPUs, providing a seamless experience for developers to build and deploy AI applications.
-
-Below is an example command that can be used to build this image:
-```shell
-docker build -t intel/pytorch:xpu-2.16.0-ubuntu26.04 -f dockerfiles/pytorch/xpu-2.16.0-ubuntu26.04.dockerfile .
-```
 ### **Intel<sup>®</sup> Graphics Compute Runtime for oneAPI Level Zero and OpenCL<sup>™</sup> Driver**
 #### `dockerfiles/compute-runtime/`
 
@@ -28,16 +19,25 @@ The Intel<sup>®</sup> Graphics Compute Runtime for oneAPI Level Zero and OpenCL
 
 Below is an example command that can be used to build this image:
 ```shell
-docker build -t intel/compute-runtime:26.48.41415.14-devel-ubuntu26.04 -f dockerfiles/compute-runtime/26.48.41415.14-devel-ubuntu26.04.dockerfile .
+docker build -t intel/compute-runtime:26.48.41415.14-devel-ubi10 -f dockerfiles/compute-runtime/26.48.41415.14-devel-ubi10.dockerfile .
 ```
-### **vLLM with Intel(R) GPUs support**
-#### `dockerfiles/vllm/`
+### **PyTorch\* on Intel<sup>®</sup> Hardware**
+#### `dockerfiles/pytorch/`
 
-vLLM is a high-throughput and memory-efficient inference and serving engine for LLMs. This configuration provides vLLM with Intel(R) GPUs support for Intel® Client GPUs and Intel® Data Center GPUs.
+The PyTorch\* container images are optimized for Intel<sup>®</sup> CPUs and GPUs, providing a seamless experience for developers to build and deploy AI applications.
 
 Below is an example command that can be used to build this image:
 ```shell
-docker build -t intel/vllm:0.21.0-ubuntu24.04 -f dockerfiles/vllm/0.21.0-ubuntu24.04.dockerfile .
+docker build -t intel/pytorch:xpu-2.16.0-ubi10 -f dockerfiles/pytorch/xpu-2.16.0-ubi10.dockerfile .
+```
+### **Intel<sup>®</sup> Open Middleware X<sup>e</sup>**
+#### `dockerfiles/omix/`
+
+Intel<sup>®</sup> Open Middleware X<sup>e</sup> is a set of highly optimized deep learning frameworks and tools for Intel GPUs to accelerate AI workloads.
+
+Below is an example command that can be used to build this image:
+```shell
+docker build -t intel/omix:0.6.0-devel-ubi10 -f dockerfiles/omix/0.6.0-devel-ubi10.dockerfile .
 ```
 ### **Intel<sup>®</sup> XPU Manager**
 #### `dockerfiles/xpumanager/`
@@ -48,14 +48,14 @@ Below is an example command that can be used to build this image:
 ```shell
 docker build -t intel/xpumanager:v2.4.0-runtime-ubuntu24.04 -f dockerfiles/xpumanager/v2.4.0-runtime-ubuntu24.04.dockerfile .
 ```
-### **Intel<sup>®</sup> Open Middleware X<sup>e</sup>**
-#### `dockerfiles/omix/`
+### **vLLM with Intel(R) GPUs support**
+#### `dockerfiles/vllm/`
 
-Intel<sup>®</sup> Open Middleware X<sup>e</sup> is a set of highly optimized deep learning frameworks and tools for Intel GPUs to accelerate AI workloads.
+vLLM is a high-throughput and memory-efficient inference and serving engine for LLMs. This configuration provides vLLM with Intel(R) GPUs support for Intel® Client GPUs and Intel® Data Center GPUs.
 
 Below is an example command that can be used to build this image:
 ```shell
-docker build -t intel/omix:0.6.0-devel-ubuntu26.04 -f dockerfiles/omix/0.6.0-devel-ubuntu26.04.dockerfile .
+docker build -t intel/vllm:0.34.0-ubi10.2 -f dockerfiles/vllm/0.34.0-ubi10.2.dockerfile .
 ```
 
 ## Prerequisites
